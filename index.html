@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Christmas Tree Chaos — Holiday Arcade (EN/IT)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-512.png">
+</head>
+<body>
+  <div class="arcade-shell">
+    <header class="top-bar">
+      <div class="logo">🎄 TREE <span>CHAOS</span></div>
+      <div class="top-controls">
+        <button id="btn-music" class="pill-btn" onclick="toggleMusic()">🎵 Music</button>
+        <button id="btn-sound" class="pill-btn" onclick="toggleSound()">🔊 SFX</button>
+        <button id="btn-lang" class="pill-btn" onclick="toggleLang()">🇬🇧 EN / 🇮🇹 IT</button>
+      </div>
+    </header>
+    <main class="canvas-frame">
+      <canvas id="gameCanvas"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-box">
+          <div id="ov-badge" class="badge">HOLIDAY LIVING ROOM CHALLENGE</div>
+          <h1 id="ov-title">TREE CHAOS</h1>
+          <p id="ov-desc">Decorate the Christmas tree before time runs out while stopping the cat, dog, courier, ringing phone & bathroom emergencies!</p>
+          <div id="stats-card" class="stats-card" style="display:none;">
+            <div id="res-score" class="big-score">0</div>
+            <div id="res-rank" class="rank-lbl">HOLIDAY HERO</div>
+            <div id="res-detail" class="detail-txt">Level 1</div>
+          </div>
+          <button id="btn-start" class="play-btn" onclick="startLevel(1)">▶ START LEVEL 1</button>
+          <div id="share-row" class="share-row" style="display:none;">
+            <button class="sub-btn" onclick="downloadScoreCard()">📸 Save Score Card</button>
+            <button class="sub-btn" onclick="copyShare()">🔗 Copy Challenge</button>
+          </div>
+          <div class="footer-links">SocialAi Studio • <a href="https://github.io" target="_blank">Flight Rush ✈️</a></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <canvas id="cardCanvas" width="1080" height="1080" style="display:none;"></canvas>
+  <script src="scene_hazards.js"></script>
+  <script src="characters_art.js"></script>
+  <script src="sfx_sounds.js"></script>
+  <script src="game.js"></script>
+  <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
